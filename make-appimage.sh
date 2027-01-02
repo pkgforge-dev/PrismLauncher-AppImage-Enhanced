@@ -12,16 +12,13 @@ export ICON=/usr/share/icons/hicolor/scalable/apps/org.prismlauncher.PrismLaunch
 export DESKTOP=/usr/share/applications/org.prismlauncher.PrismLauncher.desktop
 export DEPLOY_VULKAN=1
 export DEPLOY_PULSE=1
+export ANYLINUX_INTERCEPT_EXECVE_PATHS='${XDG_DATA_HOME:-$HOME/.local/share}'
 
 # Deploy dependencies
 quick-sharun /usr/bin/prismlauncher /usr/lib/libglfw.so* /usr/lib/libopenal.so* /usr/lib/libSDL3.so* /usr/bin/env
 
 # this app has problems with other locales breaking physics
 echo 'LC_ALL=C.UTF-8' >> ./AppDir/.env
-
-cc -shared -fPIC -O2 -o ./AppDir/lib/execve-sharun-hack.so execve-sharun-hack.c -ldl
-echo 'execve-sharun-hack.so' >> ./AppDir/.preload
-echo 'export ANYLINUX_EXECVE_WRAP_PATHS="$DATADIR"' >> ./AppDir/bin/execve-wrap-path.hook
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
